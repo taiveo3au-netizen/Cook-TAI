@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff6b6b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bếp Nhà" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+
+  <title>Bếp Nhà - Sổ tay công thức</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>🍲 Bếp Nhà</h1>
+      <button class="provider-pill" id="providerPill" title="Tap để test AI">AI: ...</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="import">📥 Nhập</button>
+    <button class="tab" data-tab="drafts">📝 Nháp <span class="badge" id="draftBadge">0</span></button>
+    <button class="tab" data-tab="recipes">📚 Công thức</button>
+  </nav>
+
+  <main>
+    <!-- ===== IMPORT ===== -->
+    <section class="panel active" id="panel-import">
+      <div class="card">
+        <h2>Nhập từ Instagram</h2>
+        <p class="help">Dán URL của post hoặc reel Instagram, app sẽ lấy caption và dùng AI trích xuất công thức.</p>
+        <div class="input-row">
+          <input
+            type="url"
+            id="igUrl"
+            placeholder="https://www.instagram.com/p/..."
+            autocomplete="off"
+            inputmode="url"
+          />
+          <button id="btnImport" class="primary">Nhập</button>
+        </div>
+        <div id="importStatus" class="status"></div>
+      </div>
+
+      <div class="card">
+        <h2>Hoặc dán caption thủ công</h2>
+        <p class="help">Khi Instagram chặn không lấy được caption, anh có thể paste trực tiếp đoạn mô tả món ăn vào đây.</p>
+        <textarea id="manualText" rows="6" placeholder="Dán caption / mô tả món ăn ở đây..."></textarea>
+        <div class="input-row">
+          <input type="url" id="manualUrl" placeholder="(tùy chọn) URL nguồn" />
+          <button id="btnAnalyzeManual" class="primary">Phân tích</button>
+        </div>
+        <div id="manualStatus" class="status"></div>
+      </div>
+    </section>
+
+    <!-- ===== DRAFTS ===== -->
+    <section class="panel" id="panel-drafts">
+      <div class="list-header">
+        <h2>Nháp chờ duyệt</h2>
+        <button id="btnRefreshDrafts" class="ghost">Tải lại</button>
+      </div>
+      <div id="draftList" class="list"></div>
+    </section>
+
+    <!-- ===== RECIPES ===== -->
+    <section class="panel" id="panel-recipes">
+      <div class="list-header">
+        <h2>Công thức đã duyệt</h2>
+        <button id="btnRefreshRecipes" class="ghost">Tải lại</button>
+      </div>
+      <input type="search" id="recipeSearch" placeholder="Tìm theo tên / phân loại..." />
+      <div id="recipeList" class="list"></div>
+    </section>
+  </main>
+
+  <!-- ===== Modal edit ===== -->
+  <div class="modal hidden" id="editModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="editTitle">Chỉnh sửa</h2>
+        <button class="ghost" id="btnCloseModal">✕</button>
+      </div>
+      <div class="modal-body" id="editBody">
+        <!-- form được render bằng JS -->
+      </div>
+      <div class="modal-foot">
+        <button class="ghost" id="btnCancelEdit">Hủy</button>
+        <button class="danger" id="btnRejectFromEdit" style="display:none">Từ chối</button>
+        <button class="primary" id="btnSaveEdit">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

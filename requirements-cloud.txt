@@ -1,0 +1,8 @@
+# ===== Bep Nha - CLOUD mode add-on =====
+# Cai cung voi requirements.txt khi deploy cloud (Railway/Render/Fly) voi Postgres.
+# Local mode khong can file nay.
+
+-r requirements.txt
+
+# Postgres driver. Phien ban moi co wheel cho Python 3.12/3.13/3.14.
+psycopg2-binary>=2.9.10

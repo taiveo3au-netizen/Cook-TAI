@@ -1,0 +1,15 @@
+# ===== Bep Nha - LOCAL mode (SQLite) =====
+# Dung cho run.bat / run.sh tren PC ca nhan.
+# Su dung loose version constraints de tuong thich Python 3.10 - 3.14+.
+# Pip se tu chon phien ban moi nhat co pre-built wheel cho Python cua anh.
+
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlmodel>=0.0.22
+pydantic>=2.10
+pydantic-settings>=2.7
+python-dotenv>=1.0
+httpx>=0.27
+beautifulsoup4>=4.12
+openai>=1.51
+google-generativeai>=0.8
