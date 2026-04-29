@@ -1,12 +1,13 @@
 # Railway deployment config
 # Railway sẽ tự detect Dockerfile và build từ đó.
+# KHÔNG đặt startCommand ở đây để Railway dùng CMD trong Dockerfile
+# (đã xử lý đúng việc expand biến $PORT bằng "sh -c").
 
 [build]
 builder = "DOCKERFILE"
 dockerfilePath = "Dockerfile"
 
 [deploy]
-startCommand = "uvicorn backend.app:app --host 0.0.0.0 --port $PORT"
 healthcheckPath = "/api/health"
 # Tang timeout len 300s vi container Railway co the can 30-60s de cold start
 healthcheckTimeout = 300
