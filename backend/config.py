@@ -1,15 +1,22 @@
 """
-Cấu hình ứng dụng - đọc từ biến môi trường (.env).
+Cấu hình ứng dụng - đọc từ biến môi trường (.env hoặc từ env vars).
 """
+import os
 from typing import Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+# Chỉ load .env file nếu nó tồn tại (local mode)
+# Trên cloud (Railway/Render), env vars set trực tiếp qua dashboard.
+_ENV_FILE = ".env" if os.path.exists(".env") else None
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=_ENV_FILE,
         env_file_encoding="utf-8",
         extra="ignore",
+        case_sensitive=False,
     )
 
     # AI provider
@@ -18,7 +25,7 @@ class Settings(BaseSettings):
     # Minimax
     MINIMAX_API_KEY: Optional[str] = None
     MINIMAX_BASE_URL: str = "https://api.minimax.io/v1"
-    MINIMAX_MODEL: str = "MiniMax-Text-01"
+    MINIMAX_MODEL: str = "MiniMax-M2.7"
 
     # OpenAI
     OPENAI_API_KEY: Optional[str] = None
@@ -49,12 +56,9 @@ class Settings(BaseSettings):
     PORT: int = 8000
 
     # DB - SQLite (local) hoặc Postgres (cloud)
-    # Vd: postgresql://user:pass@host:5432/db
     DATABASE_URL: str = "sqlite:///./recipes.db"
 
-    # Basic Auth (optional) - chỉ kích hoạt khi cả 2 đều có giá trị.
-    # Khi deploy cloud: BẮT BUỘC nên đặt để app không công khai cho cả thế giới.
-    # Khi chạy local: để trống cả 2.
+    # Basic Auth (optional) - chỉ kích hoạt khi cả AUTH_USERNAME và AUTH_PASSWORD đều có giá trị.
     AUTH_USERNAME: Optional[str] = None
     AUTH_PASSWORD: Optional[str] = None
 
